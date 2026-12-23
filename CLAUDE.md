@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+Before reading this file, refer to [AGENTS.md](./AGENTS.md)
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ALWAYS ask questions when a prompt is unclear or there is uncertainty.
