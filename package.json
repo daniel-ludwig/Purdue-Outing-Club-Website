@@ -26,7 +26,7 @@
     "fs": "^0.0.1-security",
     "intl-messageformat": "^10.5.0",
     "motion": "^12.40.0",
-    "next": "^16.4.4",
+    "next": "^16.5.3",
     "next-absolute-url": "^1.2.2",
     "next-auth": "^4.24.11",
     "next-mdx-remote": "^6.0.0",
@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@eslint/compat": "^2.1.0",
-    "@next/eslint-plugin-next": "^16.4.4",
+    "@next/eslint-plugin-next": "^16.5.3",
     "@types/node": "20.5.7",
     "@types/pg": "^8.20.0",
     "@types/react": "^19.2.17",
