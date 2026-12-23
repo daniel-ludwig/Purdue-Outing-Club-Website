@@ -1,6 +1,10 @@
 /**
  * Handles all database communication related to members generally.
  *
+ * The member table is shared with systems outside this repo: Power Automate flows insert rows and write most profile
+ * columns (name, agreements, contact, car, emergency, medical, first aid and driver data) directly. Before changing a column name or type, check the writer table
+ * in docs/systems/database.md and update those flows too.
+ *
  * @author Colin Hermack
  */
 
@@ -12,6 +16,10 @@ import MemberDirectoryEntryDTO, { DuesStatus } from "@/dtos/memberDirectoryEntry
 import MemberDTO, { CarDataDTO, EmergencyDataDTO } from "@/dtos/memberDto";
 import type { CarInput, EmergencyContactInput } from "@/utils/memberForms";
 
+/**
+ * Connection pool for this module, configured from the DB_* environment variables (see docs/systems/vercel.md). The
+ * connection uses SSL but does not verify the server certificate (rejectUnauthorized: false).
+ */
 const pool = new Pool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
