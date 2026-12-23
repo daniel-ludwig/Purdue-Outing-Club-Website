@@ -39,12 +39,7 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
     async signIn({ user }) {
-<<<<<<< HEAD
       // Sign-in is limited to officers and trip leaders for now
-=======
-      // Only people with a row in the member table may sign in. Rows are created by the dues endpoint and other
-      // tools (docs/systems/database.md#who-writes-what), so a new member can sign in once one of those has run.
->>>>>>> main
       try {
         const email: string = user.email ? user.email : "";
 
