@@ -12,7 +12,7 @@
 import AzureADProvider from "next-auth/providers/azure-ad";
 import { NextAuthOptions } from "next-auth";
 
-import { verifyMembershipByEmail } from "@/miniservices/memberMiniService";
+import { canSignIn, getMemberAccess } from "@/utils/memberAccess";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -39,13 +39,11 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
     async signIn({ user }) {
-      // Only people with a row in the member table may sign in. Rows are created by the dues endpoint and other
-      // tools (docs/systems/database.md#who-writes-what), so a new member can sign in once one of those has run.
+      // Sign-in is limited to officers and trip leaders for now
       try {
         const email: string = user.email ? user.email : "";
-        const userExists = await verifyMembershipByEmail(email);
-        if (userExists) return true;
-        return false;
+
+        return canSignIn(await getMemberAccess(email));
       } catch {
         return false;
       }

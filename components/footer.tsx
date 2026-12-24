@@ -17,6 +17,7 @@ import {
 } from "react-icons/fa";
 
 import { Logo } from "@/components/logos";
+import { SignInLink } from "@/components/SignInLink";
 import { siteConfig } from "@/config/site";
 
 /** Icons for siteConfig.links, matched by position. Keep the order the same as config/site.ts. */
@@ -95,7 +96,10 @@ export const Footer = () => {
           <Logo />
         </Link>
       </div>
-      <div className="mt-4 mb-8 text-xs">© 2024 Purdue Outing Club</div>
+      <div className="mt-4 mb-8 text-xs flex flex-col justify-top items-center">
+        <SignInLink />
+        <span>© 2024 Purdue Outing Club</span>
+      </div>
     </footer>
   );
 };
